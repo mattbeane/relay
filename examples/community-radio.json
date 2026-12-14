@@ -1,0 +1,11 @@
+{
+  "fictional": true,
+  "question": "Should our community radio station launch a weekly neighborhood-sounds segment? Give one objection that could change the decision and the smallest useful test. Keep the answer under 100 words.",
+  "evidence": "FICTIONAL CASE. One listener sent a recording of a disappearing street-vendor call. A local library offered to preserve contributed recordings. The editor has one free ten-minute slot next Friday. Nobody else has volunteered recordings. No recording has yet been cleared for broadcast. The producer proposes a weekly program immediately.",
+  "scripted_replies": {
+    "claude": "SCRIPTED FICTIONAL REPLY. One listener is weak evidence for a weekly program. Ask a second neighborhood to contribute a recording before committing the schedule.",
+    "codex": "SCRIPTED FICTIONAL REPLY. Preservation and permission to broadcast are different. Obtain the contributor's permission and clear the recording before testing a short segment.",
+    "antigravity": "SCRIPTED FICTIONAL REPLY. Let listeners choose the next sound. Test one short, permissioned segment and invite one contribution from outside the original listener's network."
+  },
+  "decision": "FICTIONAL DISPOSITION. Test one short segment after obtaining broadcast permission. Measure whether someone outside the first listener's network contributes a second recording. No weekly commitment yet. The scripted replies illustrate a workflow; they are not model performance evidence."
+}
