@@ -2,6 +2,8 @@
 
 Start in any of three assistants. Compare their judgments and hand work to tools already set up in another app.
 
+[Watch the 30-second cartoon intro](https://github.com/mattbeane/relay/releases/download/v0.2.0/Relay-Intro.mp4) · [Download the source ZIP](https://github.com/mattbeane/relay/releases/download/v0.2.0/relay-source.zip) · [Set up with your agent](START_HERE.md)
+
 Relay connects Claude Code, Codex and Antigravity through their local CLIs. Your current assistant sends a question and selected source material, reads the replies, and returns a recommendation with the consequential disagreements. Each job keeps its question, evidence snapshots, replies and disposition on your computer.
 
 For an existing desktop connector, use the separate native-app handoff. For example, Codex can prepare an audio task for a Claude Desktop session that already has ElevenLabs, then receive and verify its generated files. Your agent carries the brief through authorized UI automation, or you paste it into that session. You keep the working tool setup where it is. [Follow the complete desktop handoff](docs/DESKTOP_HANDOFFS.md).
