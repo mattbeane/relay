@@ -6,6 +6,8 @@ Relay sends an approved question and attached text to selected signed-in provide
 
 Each respondent starts fresh and receives the same evidence packet. It cannot see the other replies through Relay. The lead chooses that packet. This gives independent answers to supplied evidence, not independent investigations. No connected Gmail, Slack, Drive or chat-history access is transferred. A later source-search adapter would need its own access and evidence checks.
 
+With [shared decisions](DECISIONS.md) enabled, a normal CLI job also includes a snapshot of derived decision context from local histories. Use `--no-decisions` when comparing a packet in isolation. A user may separately enable automatic context in ordinary sessions. Project names and notes may be sensitive. Check authorization before enabling either setting.
+
 ## Native tools and local trust
 
 The following restrictions apply to CLI critiques. The separate `desktop` workflow prepares a bounded request for an existing native app/session. That session keeps its own tools, permissions and approvals. Relay does not enforce the desktop generation budget, sandbox the native app, transfer connector access or control the UI. The lead or user carries the pickup brief, and the recipient reports actual tool use and cost. Read docs/DESKTOP_HANDOFFS.md before using this route.
@@ -24,7 +26,7 @@ The credential filter catches common formats in inputs and replies. It cannot re
 
 ## Costs, failures and limits
 
-The two offline demos, setup, doctor, local queues, desktop registration/pickup/file checks and manual replies make no model calls. Consultations call one or two peers. A live smoke test or live demo calls all three, unless the smoke command selects one provider. The receiving native app's work uses its own service/account quota; get a task-specific budget and report actual usage. Account quota or provider billing applies.
+The three offline demos, setup, doctor, local queues, desktop registration/pickup/file checks and manual replies make no model calls. Consultations call one or two peers. A live smoke test or live demo calls all three, unless the smoke command selects one provider. The receiving native app's work uses its own service/account quota; get a task-specific budget and report actual usage. Account quota or provider billing applies.
 
 Every call has a runtime and output limit. The Claude CLI receives a dollar limit. Codex and Antigravity have no guaranteed spending cap in this release. Token reports are not invoices. There are no automatic retries, recursive consultations, polling daemons or automatic notifications.
 

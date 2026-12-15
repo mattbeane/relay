@@ -28,6 +28,7 @@ python3 install.py
 "$HOME/.local/bin/relay" setup
 "$HOME/.local/bin/relay" demo
 "$HOME/.local/bin/relay" desktop demo
+"$HOME/.local/bin/relay" decisions demo
 "$HOME/.local/bin/relay" doctor
 ```
 
@@ -36,6 +37,8 @@ Use the absolute launcher path printed by the installer. It is recorded in the i
 The installer places the same skill in Claude's `.claude/skills`, Codex's `.agents/skills`, and Antigravity's `.gemini/config/skills`. Existing global instructions and settings are not edited. Use each provider's configured home if it differs from the default: see docs/CONFIGURATION.md before proceeding.
 
 `setup` preserves model choices and existing configuration. By default, each provider selects its default model. If an account cannot use that model, list/select an available model using the provider's current tools and set it with `relay config PROVIDER model MODEL`. Do not copy a maintainer's model slug merely because it worked on their account.
+
+The third offline demo should report Radio Pilot reopened and Studio Launch in focus. Ordinary setup leaves history access and automatic context disabled. If the user wants cross-thread intelligence, follow [the decisions guide](docs/DECISIONS.md) with the installed launcher. Distinguish opt-in indexing and packet sharing from installing hooks for ordinary sessions. Verify the resulting brief in fresh sessions and preserve existing settings.
 
 ## 4. Verify all three accounts and a real exchange
 

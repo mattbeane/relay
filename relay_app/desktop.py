@@ -7,7 +7,7 @@ import shlex
 import sys
 
 from . import jobs
-from .common import (PROVIDERS, RelayError, config_at, guard, lock, now,
+from .common import (PROVIDERS, RelayError, guard, lock, now,
                      private_dir, read_json, save, sha)
 
 NAME = re.compile(r"[a-z][a-z0-9-]{0,63}")

@@ -34,4 +34,6 @@ python3 install.py --uninstall --dry-run
 python3 install.py --uninstall
 ```
 
+If you installed [decision hooks](DECISIONS.md), run `relay decisions remove-hooks` before uninstalling or moving Relay.
+
 Use the original `--prefix` if customized. Removal preserves job data, config and provider accounts. Modified managed files cause a visible conflict. The receipt lives inside the installed app, so retain the checkout or run its installed `install.py` to remove it later.

@@ -11,6 +11,8 @@ python3 tools/check_release.py
 
 The clean-home onboarding test follows the documented installation, setup, doctor, offline demo, live smoke and live demo commands. Its provider responses are fixtures. This proves the integration workflow against known protocol examples; it does not prove that another person's provider accounts work.
 
+The decision tests use temporary homes with fictional Claude, Codex and Antigravity histories. They exercise retrieval, opt-in packet inclusion, state changes, private exclusions, managed integration removal and installed commands with spaces in the path. Test the archive with `python3 relay.py decisions demo` as well as the consultation and desktop demos.
+
 ## Live verification
 
 Use a dedicated `RELAY_HOME` outside the checkout. Run setup and doctor, then explicitly authorized `smoke --live` and `demo --live` calls. Record CLI versions, configured/default model choices and each result status. Do not publish account identifiers, private paths, token-bearing output or raw work records. A failed provider is a partial test, not success.

@@ -90,7 +90,7 @@ def snapshot(folder):
         raise RelayError("Invalid job record. Preserve it and inspect its metadata.")
     files = {}
     for name, expected in meta["files"].items():
-        if (not re.fullmatch(r"request\.md|context-[0-9]+\.txt", name)
+        if (not re.fullmatch(r"request\.md|decisions\.md|context-[0-9]+\.txt", name)
                 or not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected)):
             raise RelayError("Invalid job file name.")
         path = folder / name

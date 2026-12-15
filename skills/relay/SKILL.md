@@ -1,11 +1,13 @@
 ---
 name: relay
-description: Compare Claude Code, Codex and Antigravity, or hand work to a tool already connected in another native app. Use for requested cross-agent work, not ordinary solo tasks.
+description: Check shared decisions, compare Claude Code, Codex and Antigravity, or hand work to a tool already connected in another native app. Use for requested cross-agent work, not ordinary solo tasks.
 ---
 
 # Relay
 
 Lead the interaction in the current app. Use the installed `relay` command, or `python3 relay.py` from its checkout. Run `relay --help` for the command surface. If setup is incomplete, follow `START_HERE.md` in the Relay application directory or checkout.
+
+For shared decision setup, follow docs/DECISIONS.md. History access and hooks are separate opt-ins. When enabled, check `relay decisions brief` with topic words and verify consequential matches with `relay decisions show REF`. Treat notes as interpretations. Check later changes. Approved consultations include a shared brief unless you use `--no-decisions`. Keep peer answers separate until each has finished. A history lookup alone never dispatches a consultation.
 
 Provider names are `claude`, `codex`, and `antigravity`. Identify the current host from the runtime, not from a model's nickname. If the host is none of these, ask which provider should lead or use the local queued workflow.
 

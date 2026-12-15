@@ -4,8 +4,9 @@ import json
 import os
 from pathlib import Path
 import sys
+import sqlite3
 
-from . import __version__, desktop, jobs, providers
+from . import __version__, desktop, jobs, providers, decisions
 from .common import (PROVIDERS, RelayError, config_at, guard, lock, private_dir,
                      read_input, redacted, save, state_home, validate)
 
@@ -142,6 +143,24 @@ def parser():
     p.add_argument("--version", action="version", version=__version__)
     p.add_argument("--home", help="Absolute private state path, outside Git; otherwise RELAY_HOME or the user data folder")
     sub = p.add_subparsers(dest="op", required=True)
+    context = sub.add_parser("decisions", help="Optional local cross-thread decision context")
+    actions = context.add_subparsers(dest="action", required=True)
+    for action in ("enable", "disable", "status", "demo"):
+        actions.add_parser(action)
+    for action in ("install-hooks", "remove-hooks"):
+        actions.add_parser(action).add_argument("--dry-run", action="store_true")
+    t = actions.add_parser("track")
+    t.add_argument("title")
+    t.add_argument("--alias", action="append", default=[])
+    actions.add_parser("untrack").add_argument("title")
+    for action in ("brief", "search"):
+        actions.add_parser(action).add_argument("terms", nargs="*" if action == "brief" else "+")
+    for action in ("show", "note", "forget"):
+        a = actions.add_parser(action)
+        a.add_argument("ref")
+        if action == "note":
+            a.add_argument("--tags", required=True)
+    actions.add_parser("hook").add_argument("provider", choices=["claude", "antigravity"])
     desktop_parser = sub.add_parser("desktop", help="Reuse an existing tool in a native app; local pickup and verified file return")
     ds = desktop_parser.add_subparsers(dest="desktop_op", required=True)
     r = ds.add_parser("register", help="Record where a tool is already set up; does not install or verify it")
@@ -177,6 +196,7 @@ def parser():
         s.add_argument("--lead", required=True, choices=PROVIDERS)
         s.add_argument("--to", required=True, nargs="+", choices=PROVIDERS)
         s.add_argument("--file", action="append", default=[], help="Repeat for short UTF-8 .md/.txt/.json/.csv/.diff/.py/.rst attachments")
+        s.add_argument("--no-decisions", action="store_true", help="Omit decision history for this job")
         s.add_argument("--queue", action="store_true", help="Local handoff only; zero provider calls")
     d = sub.add_parser("demo", help="Fictional end-to-end demo; offline unless --live")
     d.add_argument("--live", action="store_true", help="Make THREE provider calls using account quota")
@@ -200,10 +220,19 @@ def main(argv=None):
         if os.name != "posix":
             raise RelayError("This release supports macOS and Linux. Use a Linux environment on Windows.")
         os.umask(0o077)
+        args = parser().parse_args(argv)
+        if args.op == "decisions" and args.action == "hook" and os.getenv("RELAY_CHILD"):
+            emit({}); return 0
         if os.getenv("RELAY_CHILD"):
             raise RelayError("Recursive Relay dispatch is disabled.")
-        args = parser().parse_args(argv)
         root = state_home(args.home)
+        if args.op == "decisions":
+            result = decisions.command(root, args, sys.stdin)
+            if isinstance(result, str):
+                print(result)
+            else:
+                emit(result)
+            return 0
         if args.op == "desktop":
             return desktop_command(root, args)
         if args.op == "setup":
@@ -245,7 +274,9 @@ def main(argv=None):
         if args.lead in args.to or len(set(args.to)) != len(args.to):
             raise RelayError("Choose distinct peers other than the lead.")
         files = jobs.packet(text, args.file, config["limits"]["input_bytes"])
+        if not args.no_decisions:
+            decisions.attach(root, files, config["limits"]["input_bytes"])
         return perform(root, config, args.op, args.lead, args.to, files, args.queue)
-    except (RelayError, OSError, ValueError) as exc:
+    except (RelayError, OSError, ValueError, sqlite3.Error) as exc:
         print("Relay: " + redacted(str(exc)), file=sys.stderr)
         return 1
