@@ -16,9 +16,9 @@ SOURCE = Path(__file__).resolve().parent
 MARKER = "relay-managed-launcher-v1"
 APP_FILES = ["relay.py", "install.py", "LICENSE", "README.md", "START_HERE.md",
              "relay_app/__init__.py", "relay_app/common.py", "relay_app/providers.py",
-             "relay_app/jobs.py", "relay_app/cli.py", "examples/community-radio.json",
+             "relay_app/jobs.py", "relay_app/cli.py", "relay_app/desktop.py", "examples/community-radio.json",
              "skills/relay/SKILL.md", "docs/CONFIGURATION.md", "docs/TROUBLESHOOTING.md",
-             "docs/BOUNDARIES.md", "docs/PROVIDERS.md", "docs/TESTING.md"]
+             "docs/BOUNDARIES.md", "docs/PROVIDERS.md", "docs/TESTING.md", "docs/DESKTOP_HANDOFFS.md"]
 
 
 def digest(path):

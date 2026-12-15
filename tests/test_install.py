@@ -89,6 +89,11 @@ class InstallTests(unittest.TestCase):
         offline = run([command, "demo"])
         self.assertTrue(offline["closed"])
         self.assertTrue(all(r["method"] == "fictional_fixture" for r in offline["responses"].values()))
+        desktop_demo = run([command, "desktop", "demo"])
+        self.assertTrue(desktop_demo["fictional"])
+        self.assertTrue(desktop_demo["closed"])
+        self.assertEqual(desktop_demo["verification"]["files_verified"], 1)
+        self.assertTrue((self.prefix / "share/relay/docs/DESKTOP_HANDOFFS.md").is_file())
         for args in (["smoke", "--live"], ["demo", "--live"]):
             r = run([command, *args])
             self.assertEqual(len(r["responses"]), 3)

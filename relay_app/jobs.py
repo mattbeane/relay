@@ -177,8 +177,11 @@ def finish(folder, text):
         meta = snapshot(folder)
         if meta["closed"]:
             raise RelayError("Job is already closed.")
-        if any(r["status"] in ("pending", "running") for r in meta["responses"].values()):
-            raise RelayError("A provider is still running. See docs/TROUBLESHOOTING.md for interrupted jobs.")
+        if any(r["status"] in ("queued", "pending", "running") for r in meta["responses"].values()):
+            raise RelayError("A provider is still queued or running. Wait for its reply, or explicitly abandon a stopped/cancelled job.")
+        if meta["operation"] == "desktop-handoff":
+            from .desktop import require_verified
+            require_verified(folder)
         save(folder / "decision.json", {"at": now(), "text": text})
 
 
@@ -190,7 +193,7 @@ def abandon(folder, reason):
         if meta["closed"]:
             raise RelayError("Job is already closed.")
         for p, r in meta["responses"].items():
-            if r["status"] in ("pending", "running"):
+            if r["status"] in ("queued", "pending", "running"):
                 r.update(status="failed", error="Operator marked an interrupted job: " + reason)
                 save(folder / (p + ".json"), r)
 

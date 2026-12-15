@@ -1,6 +1,6 @@
 # Set up Relay for this user
 
-Your job is to get Claude Code, Codex and Antigravity responding through Relay, then show the user one useful consultation. Continue through verification. A successful offline demo alone does not complete setup.
+Your job is to get Claude Code, Codex and Antigravity responding through Relay, show one useful consultation, and verify a native-tool handoff where the user has an existing connector. Continue through verification. A successful offline demo alone does not complete setup.
 
 ## 1. Inspect the environment
 
@@ -27,6 +27,7 @@ An organization's policy or unavailable provider account is a real blocker. Stat
 python3 install.py
 "$HOME/.local/bin/relay" setup
 "$HOME/.local/bin/relay" demo
+"$HOME/.local/bin/relay" desktop demo
 "$HOME/.local/bin/relay" doctor
 ```
 
@@ -49,7 +50,15 @@ Each command makes three provider calls. Check `responses` for an `answered` ent
 
 Then open a fresh chat in each assistant, or reload its skills where supported. Ask it to locate the installed Relay skill and run `relay doctor`. Skill files on disk do not prove discovery by the app. If the skill is not discovered, give that chat the exact SKILL.md path printed by the installer and inspect the provider's skill configuration. These discovery checks need no additional model dispatch through Relay.
 
-## 5. Finish with a usable handoff
+## 5. Verify an existing native tool without rebuilding its setup
+
+Follow docs/DESKTOP_HANDOFFS.md completely. Inspect the tool in the actual receiving app/session. Register where it works, then use an already-authorized real task as the probe. If none is authorized, ask once for the small probe and budget. Do not equate the CLI smoke test with desktop connector access.
+
+Use `desktop handoff` to make a pickup brief with explicit outputs. Carry it through your already-authorized computer-use tool when available; otherwise provide the exact brief for the user to paste in the named session. The recipient uses its existing connector, saves the files and a sanitized provider receipt, and runs `desktop deliver` only after all writes finish. Run `desktop verify`, inspect the outputs and reported cost, then record acceptance with `finish`. Never close a job merely because some output files appeared.
+
+The supported audio example is a Codex-to-Claude-Desktop handoff to an existing ElevenLabs connector. It requires that native connector and existing account access. If the member has a different existing tool, use that instead and record the route. If no native connector or app access is available, report "CLI consultation verified; native-tool handoff blocked" with the precise missing step. Do not imply the movie's workflow is complete.
+
+## 6. Finish with a usable handoff
 
 Tell the user the installation path, the three live test outcomes, any remaining blocker, and the next prompt they can use:
 
@@ -57,4 +66,10 @@ Tell the user the installation path, the three live test outcomes, any remaining
 
 Show them the fictional live replies and explain one concrete difference. Keep evidence-backed differences separate from your interpretation. When the user supplies a real task, include the relevant approved source material, run one consultation, and record the disposition. Do not claim the demo establishes improved decisions or independent research.
 
-Setup is complete when all three live responses pass and the user has a verified path to invoke the skill in each app. If sign-in or app interaction is pending, identify that precise step and preserve progress for the next session.
+Show both use prompts:
+
+> Use Relay to have the other two critique this idea. Bring back the disagreements that change your recommendation.
+
+> Use Relay to get this audio made in the native app where ElevenLabs already works. Reuse that setup. Bring back the audio, the tool receipt and your verification.
+
+Report consultation and native-tool setup separately. The full movie workflow is complete when all three live responses pass, each app can find the skill, and a real native-tool artifact has been returned and verified. If sign-in, connector access or a manual paste is pending, identify that precise step and preserve progress.

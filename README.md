@@ -1,16 +1,20 @@
 # Relay
 
-Ask the assistant you are using to get critiques from the other two.
+Start in any of three assistants. Compare their judgments and hand work to tools already set up in another app.
 
 Relay connects Claude Code, Codex and Antigravity through their local CLIs. Your current assistant sends a question and selected source material, reads the replies, and returns a recommendation with the consequential disagreements. Each job keeps its question, evidence snapshots, replies and disposition on your computer.
+
+For an existing desktop connector, use the separate native-app handoff. For example, Codex can prepare an audio task for a Claude Desktop session that already has ElevenLabs, then receive and verify its generated files. Your agent carries the brief through authorized UI automation, or you paste it into that session. You keep the working tool setup where it is. [Follow the complete desktop handoff](docs/DESKTOP_HANDOFFS.md).
+
+Different releases and setups can produce different results. Relay makes those comparisons and handoffs repeatable; it does not rank the models or guarantee that three outperform one.
 
 ## Hand this repo to your agent
 
 Open this folder in any of the three assistants and paste:
 
-> Set up Relay from this repository. Read START_HERE.md and follow it through verification. Install the shared skill for all three assistants. Run the offline demo, the three-provider live smoke test, and the fictional live demo using my signed-in accounts. Help me complete any provider sign-in. Preserve my existing files and settings. Stop when all three respond and show me how to use Relay on my next real task.
+> Set up Relay from this repository. Read START_HERE.md and follow it through verification. Install the shared skill for all three assistants. Run both offline demos, the three-provider live smoke test, and the fictional live demo using my signed-in accounts. Help me complete any provider sign-in. Identify a useful connector I already have in one native app and verify the desktop handoff with an already-authorized task, or ask once for a tiny probe and its budget. Preserve my existing files and settings. Finish with the three response results, the native-tool artifact and receipt, any remaining manual step, and a prompt I can use from any of the three.
 
-That instruction authorizes six small provider calls. They use your account quota or billing. You need access to each provider, and you complete their sign-in yourself. Your agent handles installation, configuration and verification.
+That instruction authorizes six small provider calls. They use your account quota or billing. A native-tool probe has its own explicit generation budget; it is not included in those six calls. You need access to each provider, and you complete their sign-in yourself. Your agent handles installation, configuration and verification.
 
 **Start with Python 3.10+ on macOS.** The same code targets Linux, with offline CI configured for both systems. Windows users need a Linux environment; native Windows is outside this release's support. Relay has no Python package dependencies.
 
@@ -20,9 +24,10 @@ From the checkout:
 
 ```sh
 python3 relay.py demo
+python3 relay.py desktop demo
 ```
 
-The community-radio case is fictional. Its offline replies are scripted and labeled as such. It creates a complete local job and disposition, with zero provider calls. The JSON result shows the evidence, each reply and the decision.
+The community-radio case is fictional. Its offline replies are scripted and labeled as such. The desktop demo creates a synthetic tone and checks the artifact-return lifecycle. Both make zero provider calls; neither verifies a real connector.
 
 ## Install manually
 
@@ -56,11 +61,11 @@ Use `review` for a critique or `handoff --queue` for a local handoff without mod
 ## What this release delivers
 
 - **Consultation:** one or two fresh model respondents, with the same supplied evidence and no access to one another's answers.
-- **Handoffs:** local requests, manual desktop replies and recorded dispositions.
+- **Desktop tool handoffs:** a local route registry, a native-app pickup brief, bounded output paths, file-return receipts and hash verification before acceptance.
 - **Onboarding:** CLI discovery, compatibility checks, configurable models, installation and removal of the shared skill.
 - **Verification:** an offline demo, opt-in live tests, visible failures and private job records.
 
-Fresh CLI respondents do not inherit your desktop conversation, memory or connectors. This is a packet critique, not independent source research. Your leading assistant retrieves the material and synthesizes the replies. Flight Recorder, automatic cross-thread memory, cloud connectors, background scheduling and public sharing are not included.
+Fresh CLI respondents do not inherit your desktop conversation, memory or connectors. CLI consultation is a packet critique, not independent source research. A desktop handoff instead asks the existing native session to use its own authorized tools. Your leading assistant retrieves material and synthesizes replies. Flight Recorder, automatic cross-thread memory, connector installation/migration, built-in UI automation, background scheduling and public sharing are not included.
 
 ## Data and cost
 
